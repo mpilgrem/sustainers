@@ -1,0 +1,56 @@
+cabal-version: 2.2
+
+-- This file has been generated from package.yaml by hpack version 0.39.1.
+--
+-- see: https://github.com/sol/hpack
+
+name:           sustainers
+version:        0.1.0.0
+description:    Please see the README on GitHub at <https://github.com/mpilgrem/maintainers#readme>
+homepage:       https://github.com/mpilgrem/sustainers#readme
+bug-reports:    https://github.com/mpilgrem/sustainers/issues
+author:         Mike Pilgrem
+maintainer:     public@pilgrem.com
+copyright:      Copyright 2026
+license:        BSD-3-Clause
+license-file:   LICENSE
+build-type:     Simple
+extra-source-files:
+    README.md
+    CHANGELOG.md
+
+source-repository head
+  type: git
+  location: https://github.com/mpilgrem/sustainers
+
+library
+  exposed-modules:
+      Distribution.Hackage.Maintainers
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      Cabal-syntax
+    , aeson
+    , base >=4.7 && <5
+    , containers
+    , http-conduit
+    , text
+    , vector
+  default-language: Haskell2010
+
+executable get-maintainers
+  main-is: Main.hs
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      Cabal-syntax
+    , aeson
+    , base >=4.7 && <5
+    , containers
+    , http-conduit
+    , sustainers
+    , text
+    , vector
+  default-language: Haskell2010
